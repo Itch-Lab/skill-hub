@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sidebar</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="controls.css">
+<script src="../preview.js"></script>
+<!-- sidebar: app navigation on the left, with the page in .layout-main. Use for apps with several areas.
+     Don't combine with header. Labels go in .sb-label so the bar can fold to icons at 720px and below. -->
+<style>
+.layout{display:flex;height:100vh}
+.layout-main{flex:1;min-width:0;overflow-y:auto}
+.sb{width:232px;flex:none;display:flex;flex-direction:column;gap:2px;padding:var(--s3) var(--s2);background:var(--sidebar);border-right:1px solid var(--border);overflow-y:auto}
+.sb-top{display:flex;align-items:center;gap:2px;margin-bottom:var(--s3)}
+.sb-ws{display:flex;align-items:center;gap:var(--s2);min-width:0;height:var(--h-md);margin-right:auto;padding:0 var(--s2);border-radius:var(--r-md);font-weight:600}
+.sb-ws:hover{background:var(--hover)}
+.sb-ws .i{color:var(--text-muted);width:14px;height:14px}
+.sb-item{display:flex;align-items:center;gap:10px;height:30px;padding:0 var(--s2);border-radius:var(--r-md);color:var(--text);font-weight:500;transition:background-color .12s,color .12s}
+.sb-item:hover{background:var(--hover);color:var(--text)}
+.sb-item[aria-current="page"]{background:var(--surface-3);color:var(--text)}
+.sb-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-count{margin-left:auto;color:var(--text);font-size:var(--fs-xs)}
+.sb-dot{width:8px;height:8px;flex:none;margin:0 4px;border-radius:2px;background:var(--c)}
+.sb-sep{height:1px;margin:var(--s2);border:0;background:var(--border)}
+.sb-end{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+@media (max-width:720px){
+  .sb{width:56px;align-items:center}
+  .sb-label,.sb-count,.sb-top .btn,.sb-ws .i{display:none}
+  .sb-top{margin-right:0}
+  .sb-ws,.sb-item{width:36px;justify-content:center;padding:0}
+  .sb-dot{margin:0}
+}
+</style>
+</head>
+<body>
+<div class="layout" style="height:520px"><!-- preview only: real height is 100vh -->
+  <aside class="sb">
+    <div class="sb-top">
+      <button class="sb-ws"><span class="mark"><svg viewBox="0 0 16 16"><path d="M8 2.5 13.5 12.5h-11z"/></svg></span><span class="sb-label">Acme</span><svg class="i" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></button>
+      <button class="btn ghost icon sm" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+      <button class="btn icon sm" aria-label="New"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+
+    <a href="#" class="sb-item" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg><span class="sb-label">Home</span></a>
+    <a href="#" class="sb-item"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 13.5 6 5.5h12l2.5 8V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></svg><span class="sb-label">Inbox</span><span class="sb-count">3</span></a>
+    <a href="#" class="sb-item"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></svg><span class="sb-label">Projects</span></a>
+    <a href="#" class="sb-item"><svg class="i" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-9"/></svg><span class="sb-label">Reports</span></a>
+
+    <hr class="sb-sep">
+
+    <a href="#" class="sb-item"><span class="sb-dot" style="--c:#4CB782"></span><span class="sb-label">Billing</span></a>
+    <a href="#" class="sb-item"><span class="sb-dot" style="--c:#E2B340"></span><span class="sb-label">Onboarding</span></a>
+    <a href="#" class="sb-item"><span class="sb-dot" style="--c:#8DA2EE"></span><span class="sb-label">Public API</span></a>
+
+    <div class="sb-end">
+      <a href="#" class="sb-item"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="sb-label">Settings</span></a>
+      <a href="#" class="sb-item"><span class="avatar">AK</span><span class="sb-label">Alex Kim</span></a>
+    </div>
+  </aside>
+
+  <main class="layout-main">
+    <div style="height:200px;margin:var(--s6);border:1px dashed var(--border-strong);border-radius:var(--r-lg)"><!-- preview only: page content --></div>
+  </main>
+</div>
+</body>
+</html>

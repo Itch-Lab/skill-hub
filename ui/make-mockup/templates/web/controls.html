@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>controls</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="controls.css">
+<script src="../preview.js"></script>
+<!-- controls: basic controls every screen uses. Styles are in controls.css. -->
+</head>
+<body>
+<main class="pv">
+
+  <section class="pv-group">
+    <span class="pv-label">button</span>
+    <div class="pv-row">
+      <button class="btn primary">Create</button>
+      <button class="btn">Cancel</button>
+      <button class="btn ghost">Skip</button>
+      <button class="btn danger">Delete</button>
+      <button class="btn icon" aria-label="More"><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button>
+      <button class="btn primary" disabled>Save</button>
+      <button class="btn primary loading"><span class="spin"></span>Saving</button>
+    </div>
+    <div class="pv-row">
+      <button class="btn primary sm">Create</button>
+      <button class="btn primary">Create</button>
+      <button class="btn primary lg">Create</button>
+      <button class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New</button>
+    </div>
+  </section>
+
+  <section class="pv-group">
+    <span class="pv-label">input</span>
+    <div class="pv-grid">
+      <label class="input">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input placeholder="Search" aria-label="Search"><span class="kbd">/</span>
+      </label>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <div class="input"><input id="f-name" value="Billing v2"></div>
+      </div>
+      <div class="field">
+        <label for="f-mail">Email</label>
+        <div class="input invalid"><input id="f-mail" value="alex@acme" aria-invalid="true" aria-describedby="f-mail-err"></div>
+        <span class="error" id="f-mail-err">Invalid email</span>
+      </div>
+      <div class="field">
+        <label for="f-desc">Description</label>
+        <textarea id="f-desc" class="textarea" placeholder="Add a description"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-group">
+    <span class="pv-label">select</span>
+    <div class="pv-row">
+      <label class="select">
+        <select aria-label="Status"><option>Todo</option><option>In progress</option><option>Done</option></select>
+        <svg class="i" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+      </label>
+      <div class="seg" role="radiogroup" aria-label="Range">
+        <button role="radio" aria-checked="true">Day</button><button role="radio" aria-checked="false">Week</button><button role="radio" aria-checked="false">Month</button>
+      </div>
+      <label class="check"><input type="checkbox" checked>Email</label>
+      <label class="check"><input type="checkbox">Slack</label>
+      <label class="check"><input type="radio" name="vis" checked>Public</label>
+      <label class="check"><input type="radio" name="vis">Private</label>
+    </div>
+  </section>
+
+  <section class="pv-group">
+    <span class="pv-label">switch</span>
+    <div class="pv-row">
+      <button class="switch" role="switch" aria-checked="true" aria-label="Notifications"></button>
+      <button class="switch" role="switch" aria-checked="false" aria-label="Sounds"></button>
+    </div>
+  </section>
+
+  <section class="pv-group">
+    <span class="pv-label">badge</span>
+    <div class="pv-row">
+      <span class="badge">Draft</span>
+      <span class="badge accent dot">In review</span>
+      <span class="badge ok dot">Done</span>
+      <span class="badge warn dot">Blocked</span>
+      <span class="badge err dot">Failed</span>
+    </div>
+  </section>
+
+  <section class="pv-group">
+    <span class="pv-label">avatar · kbd · spinner · mark</span>
+    <div class="pv-row">
+      <span class="avatar">AK</span>
+      <span class="avatar lg">AK</span>
+      <span class="kbd">Ctrl</span><span class="kbd">K</span>
+      <span class="spin" style="color:var(--text-muted)"></span>
+      <span class="mark"><svg viewBox="0 0 16 16"><path d="M8 2.5 13.5 12.5h-11z"/></svg></span>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

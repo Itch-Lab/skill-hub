@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>footer</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="controls.css">
+<script src="../preview.js"></script>
+<!-- footer: one row with logo, links and copyright. Use on public pages, usually with header.
+     Apps with a sidebar don't need it. Wraps at 720px and below. -->
+<style>
+.ftr{display:flex;align-items:center;gap:var(--s8);padding:var(--s6);border-top:1px solid var(--border);color:var(--text);font-size:var(--fs-sm)}
+.ftr-brand{display:flex;align-items:center;gap:var(--s2);color:var(--text);font-size:var(--fs-md);font-weight:600}
+.ftr-nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
+.ftr-nav a{transition:color .12s}
+.ftr-nav a:hover{text-decoration:underline}
+.ftr-end{margin-left:auto;white-space:nowrap}
+@media (max-width:720px){
+  .ftr{flex-wrap:wrap;gap:var(--s4);padding:var(--s5) var(--s4)}
+  .ftr-end{margin-left:0;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<footer class="ftr">
+  <a href="#" class="ftr-brand"><span class="mark"><svg viewBox="0 0 16 16"><path d="M8 2.5 13.5 12.5h-11z"/></svg></span>Acme</a>
+  <nav class="ftr-nav">
+    <a href="#">Docs</a>
+    <a href="#">Pricing</a>
+    <a href="#">Changelog</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </nav>
+  <span class="ftr-end">© 2026 Acme</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* tokens.css: colors, type, spacing, radii, shadows, plus a small reset.
+   Dark is the default. Light: <html data-theme="light">.
+   Every template links this file first. */
+
+/* fonts: Poppins for Latin, Pretendard for Hangul (Poppins has none). Both SIL OFL 1.1, see fonts/. */
+@font-face{font-family:"Poppins";src:url(fonts/poppins-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(fonts/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(fonts/pretendard-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(fonts/pretendard-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(fonts/pretendard-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(fonts/pretendard-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:dark;
+
+  /* surfaces */
+  --bg:#0F1011;
+  --sidebar:#0A0B0C;
+  --surface:#151618;
+  --surface-2:#1C1D20;
+  --surface-3:#26272B;
+  --raised:#2C2D32;
+  --popover:#1A1B1E;
+  --input-bg:#141517;
+  --hover:rgba(255,255,255,.05);
+  --border:#222327;
+  --border-strong:#2F3136;
+
+  /* text */
+  --text:#EDEEF0;
+  --text-muted:#8A8F98;
+
+  /* accent: navy */
+  --accent:#2E4BB5;
+  --accent-hover:#3755C2;
+  --on-accent:#FFFFFF;
+  --accent-text:#8DA2EE;
+  --accent-soft:rgba(77,108,224,.18);
+
+  /* status */
+  --success:#4CB782; --success-soft:rgba(76,183,130,.14);
+  --warning:#E2B340; --warning-soft:rgba(226,179,64,.14);
+  --danger:#EB5757;  --danger-soft:rgba(235,87,87,.14);
+  --danger-fill:#C93636;
+
+  --overlay:rgba(0,0,0,.6);
+  --shadow:0 12px 32px rgba(0,0,0,.5);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+
+  /* scale */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --r-sm:4px; --r-md:6px; --r-lg:8px; --r-xl:12px; --r-full:999px;
+  --fs-xs:11px; --fs-sm:12px; --fs-md:13px; --fs-lg:15px; --fs-xl:20px; --fs-2xl:32px;
+  --h-sm:28px; --h-md:32px; --h-lg:40px;
+  --font:"Poppins","Pretendard",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+}
+
+[data-theme="light"]{
+  color-scheme:light;
+
+  --bg:#FFFFFF;
+  --sidebar:#F7F7F8;
+  --surface:#F7F7F8;
+  --surface-2:#F0F0F2;
+  --surface-3:#E7E7EA;
+  --raised:#FFFFFF;
+  --popover:#FFFFFF;
+  --input-bg:#FFFFFF;
+  --hover:rgba(0,0,0,.04);
+  --border:#E6E6E9;
+  --border-strong:#D6D6DA;
+
+  --text:#18191B;
+  --text-muted:#6B6F76;
+
+  --accent:#1E3A8A;
+  --accent-hover:#1A3378;
+  --accent-text:#1E3A8A;
+  --accent-soft:rgba(30,58,138,.08);
+
+  --success:#23774F; --success-soft:rgba(35,119,79,.10);
+  --warning:#9A6A00; --warning-soft:rgba(154,106,0,.10);
+  --danger:#C93636;  --danger-soft:rgba(201,54,54,.08);
+
+  --overlay:rgba(15,16,17,.22);
+  --shadow:0 12px 32px rgba(15,16,17,.12),0 2px 6px rgba(15,16,17,.06);
+  --shadow-sm:0 1px 2px rgba(15,16,17,.08);
+}
+
+/* ---------- reset ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:400 var(--fs-md)/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+ol,ul{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+::placeholder{color:var(--text-muted);opacity:1}
+::selection{background:var(--accent-soft)}
+
+/* icon: <svg class="i" viewBox="0 0 24 24">…</svg> */
+.i{display:block;width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

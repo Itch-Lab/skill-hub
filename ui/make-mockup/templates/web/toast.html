@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>toast</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="controls.css">
+<script src="../preview.js"></script>
+<!-- toast: short result message, bottom right. Use after an action finishes or fails.
+     One line, a few words; at most one action (Undo, Retry, Open). Errors: .err -->
+<style>
+.toasts{position:fixed;right:var(--s5);bottom:var(--s5);z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2)}
+.toast{display:flex;align-items:center;gap:var(--s2);min-width:260px;max-width:380px;height:44px;padding:0 var(--s2) 0 var(--s3);background:var(--popover);border:1px solid var(--border-strong);border-radius:var(--r-lg);box-shadow:var(--shadow);animation:toast-in .2s ease-out}
+.toast>.i{color:var(--success)}
+.toast.err>.i{color:var(--danger)}
+.toast-act{height:28px;margin-left:auto;padding:0 var(--s2);border-radius:var(--r-md);color:var(--text);font-weight:500;transition:background-color .12s,color .12s}
+.toast-act:hover{background:var(--hover);color:var(--text)}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}}
+</style>
+</head>
+<body style="min-height:180px"><!-- preview only: room for the toasts -->
+<div class="toasts" role="status" aria-live="polite">
+  <div class="toast">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+    Project created
+    <button class="toast-act">Undo</button>
+  </div>
+  <div class="toast err">
+    <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16v.01"/></svg>
+    Couldn't save
+    <button class="toast-act">Retry</button>
+  </div>
+</div>
+</body>
+</html>
